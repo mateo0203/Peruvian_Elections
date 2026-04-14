@@ -4,7 +4,7 @@
 Este documento define la lógica para un modelo de extrapolación de las elecciones peruanas. El objetivo es proyectar el resultado final (100%) partiendo de los datos actuales que están al 76% de actas contabilizadas.
 
 ## Supuestos del Modelo
-- Todas las actas tienen el mismo número de votos totales.
+- Los votos restantes van a tener la misma cantidad de votos validos que los que ya se procesaron
 - El comportamiento de los votos restantes (24%) será proporcional a la tendencia actual a nivel de Distrito.
 
 ## Variables y Siglas
