@@ -5,7 +5,7 @@ Este documento define la lógica para un modelo de extrapolación de las eleccio
 
 ## Supuestos del Modelo
 - Los votos restantes van a tener la misma cantidad de votos validos que los que ya se procesaron
-- El comportamiento de los votos restantes (24%) será proporcional a la tendencia actual a nivel de Distrito.
+- El comportamiento de los votos restantes será proporcional a la tendencia actual a nivel de Distrito.
 
 ## Variables y Siglas
 - **AC**: Actas contabilizadas en porcentaje.
@@ -47,3 +47,19 @@ Generar una tabla de predicciones finales con los siguientes campos por candidat
 - Predicción de Votos Restantes (**CVVRC**)
 - Total de Votos Proyectados (Votos Actuales + Proyectados)
 - Porcentaje Final Estimado
+
+## Urls de Data de la onpe
+
+- Solo hay dos ambitos geograficos (1: Peru, 2: Extranjero)
+- Hay url de regiones (departamentos) : https://resultadoelectoral.onpe.gob.pe/presentacion-backend/ubigeos/departamentos?idEleccion=10&idAmbitoGeografico=1
+- Hay url de provincias : https://resultadoelectoral.onpe.gob.pe/presentacion-backend/ubigeos/provincias?idEleccion=10&idAmbitoGeografico=1&idUbigeoDepartamento=020000
+- Hay url de distritos : https://resultadoelectoral.onpe.gob.pe/presentacion-backend/ubigeos/distritos?idEleccion=10&idAmbitoGeografico=1&idUbigeoProvincia=020200
+- Hay url de votos: https://resultadoelectoral.onpe.gob.pe/presentacion-backend/resumen-general/participantes?idEleccion=10&tipoFiltro=ubigeo_nivel_03&idAmbitoGeografico=1&idUbigeoDepartamento=020000&idUbigeoProvincia=021600&idUbigeoDistrito=021602
+
+Los URLS se alimentan entre si: 
+- El de regiones necesita el ambito geografico 
+- El de provincias necesita el idUbigeoDepartamento
+- El de distritos necesita el idUbigeoProvincia
+- EL de participantes necesita ambito geografico, idUbigeoDepartamento, idUbigeoProvincia, idUbigeoDistrito
+
+
