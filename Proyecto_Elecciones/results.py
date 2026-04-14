@@ -1,4 +1,9 @@
+import os
 import requests
+
+from env_utils import load_dotenv
+
+load_dotenv()
 
 url = "https://resultadoelectoral.onpe.gob.pe/presentacion-backend/resumen-general/participantes?idEleccion=10&tipoFiltro=eleccion"
 
@@ -8,10 +13,11 @@ headers = {
     "Referer": "https://resultadoelectoral.onpe.gob.pe/",
 }
 
-cookies = {
-    # Temporary: this value expires; refresh from Chrome when needed.
-    "cf_clearance": "RQ.gmGoCqqkS5PpOWZbB.mVe9eC2Pb49RgOgQTXeJzM-1776180382-1.2.1.1-AVdSfwfSuFlPF.U7Am9bRLaZbPGEr6kLPH.Q0.5oF6EkHfUQAPJNAvyMlTv_QGxdOEoNnjnofeZd47j.Ptfp2BybKVHNTnsGfMaLUk9iHt5mvthWbjk9Qx2GWG2SFcAJusjm9EG4OVQtk7qeAwJAj.SzULBVkGi_3.BlHQjyCApNXbET3MEJKXeTd2_BIpck7TfFbYE3V95zwe8doOqpIy3QNm.5p3mMtDcXMKDEGZDef_CbvuAQzCZlDuMhbzDokvAJJcV6.tbRKwChwBe39Zg0GqVCyTmXMwyig.U0H3VWMGCptLrHjIhARMhyxO57iCFGfrccyYLzKta0vrnElw"
-}
+cf = os.environ.get("ONPE_CF_CLEARANCE", "").strip()
+if not cf:
+    raise SystemExit('Missing ONPE_CF_CLEARANCE env var (cf_clearance cookie value).')
+
+cookies = {"cf_clearance": cf}
 
 r = requests.get(url, headers=headers, cookies=cookies, timeout=30)
 r.raise_for_status()
